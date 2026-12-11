@@ -1,0 +1,6 @@
+# This is a CodeIgniter 4 (PHP) app. Netlify does not execute PHP, so this
+# config only publishes the contents of public/ as static files. There is no
+# JavaScript build step and no Node.js version is needed.
+[build]
+  command = ""
+  publish = "public"
