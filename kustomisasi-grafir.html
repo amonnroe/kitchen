@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kustomisasi Grafir - KIT/CHEN</title>
+    <link rel="icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            goldLight: '#FEF6EC',
+                            goldBorder: '#F5DEC0',
+                            dark: '#0A0A0A',
+                            surface: '#F6F6F6',
+                            muted: '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex flex-col leading-none shrink-0">
+                <span class="text-xl font-extrabold tracking-tight text-gray-900">KIT<span class="text-brand-gold">/</span>CHEN</span>
+                <span class="text-[10px] font-bold tracking-wider text-brand-gold uppercase mt-0.5">ALAT DAPUR PILIHAN</span>
+            </a>
+            <form action="katalog.html" method="get" class="hidden md:flex flex-1 max-w-2xl items-center bg-gray-100 rounded-xl p-1 border border-gray-200 focus-within:border-gray-400 focus-within:bg-white transition">
+                <select name="kategori" class="bg-transparent text-xs font-semibold text-gray-700 px-3 py-2 outline-none border-r border-gray-300 cursor-pointer">
+                    <option value="">Semua Kategori</option>
+                    <option value="espresso">Mesin Kopi & Barista</option>
+                    <option value="cooking">Kompor & Heavy Cooking</option>
+                    <option value="stainless">Stainless Prep & Table</option>
+                    <option value="chiller">Chiller & Freezer</option>
+                    <option value="bakery">Mesin Bakery & Oven</option>
+                    <option value="utensils">Pisau & Peralatan Dapur</option>
+                </select>
+                <div class="flex items-center flex-1 px-3">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 mr-2"></i>
+                    <input type="text" name="q" placeholder="Cari peralatan dapur, SKU, atau kategori..." class="w-full bg-transparent text-sm text-gray-800 placeholder-gray-400 outline-none">
+                </div>
+                <button type="submit" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span>Cari</span>
+                </button>
+            </form>
+            <div id="headerUserSection" class="flex items-center gap-2 sm:gap-3 shrink-0"></div>
+        </div>
+        <nav class="border-t border-gray-100 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center gap-6 sm:gap-8 text-xs font-semibold text-gray-600 overflow-x-auto">
+                <a href="index.html" class="hover:text-brand-gold transition whitespace-nowrap">Beranda</a>
+                <a href="katalog.html" class="hover:text-brand-gold transition whitespace-nowrap">Katalog Produk</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-brand-gold transition whitespace-nowrap text-brand-gold font-bold">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-brand-gold transition whitespace-nowrap">Layanan Purna Jual</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <h1 class="text-2xl font-extrabold text-gray-900">Kustomisasi Grafir Logo</h1>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                    Tambahkan ukiran teks atau logo bisnis Anda pada mesin espresso, meja stainless, atau pisau chef sebelum ditambahkan ke keranjang.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Preview Canvas -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
+                    <div class="relative rounded-xl overflow-hidden bg-gray-900 aspect-[16/10] flex items-center justify-center">
+                        <img id="previewImg" src="" alt="Preview Produk" class="w-full h-full object-cover opacity-80">
+                        <div id="engravingOverlay" class="absolute border-2 border-dashed border-amber-400 bg-black/50 px-5 py-2.5 rounded-lg text-center transition-all duration-150">
+                            <div id="overlayText" class="text-amber-300 font-extrabold tracking-widest uppercase text-sm">NAMA KAFE ANDA</div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-gray-500 text-center">Simulasi tampilan posisi grafir pada permukaan produk.</p>
+                </div>
+
+                <!-- Form Controls -->
+                <form onsubmit="addEngravingToCart(event)" class="lg:col-span-5 bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-800 mb-1.5">Pilih Produk Siap Grafir</label>
+                        <select name="sku" id="skuSelect" onchange="updateProductPreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none"></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-800 mb-1.5">Teks / Nama Logo Grafir</label>
+                        <input type="text" name="engraving" id="engravingInput" value="NAMA KAFE ANDA" maxlength="40" required oninput="updateOverlay()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-brand-gold">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-800 mb-1.5">Ukuran</label>
+                            <input type="range" id="scaleRange" min="0.7" max="1.5" step="0.1" value="1" oninput="updateOverlay()" class="w-full accent-amber-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-800 mb-1.5">Rotasi</label>
+                            <input type="range" id="rotateRange" min="-15" max="15" step="1" value="0" oninput="updateOverlay()" class="w-full accent-amber-700">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-800 mb-1.5">Jumlah Unit</label>
+                        <input type="number" name="qty" id="engraveQty" value="1" min="1" class="w-24 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs font-bold outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-dark hover:bg-gray-800 text-white text-xs font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span>Tambahkan ke Keranjang dengan Grafir</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div><span class="font-bold text-gray-900">KIT/CHEN</span> &mdash; E-Commerce Peralatan Dapur Komersial &copy; 2026.</div>
+            <div class="flex items-center gap-6">
+                <a href="katalog.html" class="hover:text-gray-900">Katalog</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-gray-900">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-gray-900">Garansi &amp; Servis</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartToast" class="fixed bottom-5 right-5 z-50 hidden bg-brand-dark text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="cartToastMsg">Ditambahkan ke keranjang</span>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        function updateProductPreview() {
+            const sel = document.getElementById('skuSelect');
+            const opt = sel.options[sel.selectedIndex];
+            if (opt && opt.dataset.img) {
+                document.getElementById('previewImg').src = opt.dataset.img;
+            }
+        }
+        function updateOverlay() {
+            const text = document.getElementById('engravingInput').value || 'NAMA KAFE ANDA';
+            const scale = document.getElementById('scaleRange').value;
+            const rotate = document.getElementById('rotateRange').value;
+            document.getElementById('overlayText').textContent = text;
+            document.getElementById('engravingOverlay').style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+        }
+        function addEngravingToCart(e) {
+            e.preventDefault();
+            const sku = document.getElementById('skuSelect').value;
+            const engraving = document.getElementById('engravingInput').value.trim();
+            const qty = parseInt(document.getElementById('engraveQty').value, 10) || 1;
+            KitchenApp.addToCart(sku, qty, engraving);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            KitchenApp.initHeader();
+            const engraveProducts = KitchenApp.getProducts().filter(p => p.engrave_ready);
+            const sel = document.getElementById('skuSelect');
+            sel.innerHTML = engraveProducts.map(ep => `
+                <option value="${KitchenApp.escapeHtml(ep.sku)}" data-img="${KitchenApp.escapeHtml(ep.img)}">${KitchenApp.escapeHtml(ep.name)}</option>
+            `).join('');
+            updateProductPreview();
+        });
+    </script>
+</body>
+</html>

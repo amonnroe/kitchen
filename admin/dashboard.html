@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - KIT/CHEN</title>
+    <link rel="icon" href="../favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            goldLight: '#FEF6EC',
+                            dark: '#0A0A0A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body min-h-screen flex flex-col lg:flex-row antialiased">
+
+    <aside class="w-full lg:w-64 bg-brand-dark text-white flex flex-col shrink-0">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <a href="dashboard.html" class="flex flex-col leading-none">
+                <span class="text-lg font-extrabold tracking-tight">KIT<span class="text-amber-500">/</span>CHEN</span>
+                <span class="text-[10px] font-bold tracking-wider text-amber-400 uppercase mt-0.5">PANEL ADMIN</span>
+            </a>
+            <a href="../index.html" class="lg:hidden text-xs font-bold bg-amber-600 px-3 py-1.5 rounded-lg">Ke Toko</a>
+        </div>
+
+        <nav class="p-4 space-y-1 flex-1 text-xs font-semibold">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition bg-amber-600 text-white font-bold">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="pesanan.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                <span>Validasi &amp; Pesanan</span>
+            </a>
+            <a href="produk.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="package" class="w-4 h-4"></i>
+                <span>Kelola Produk (CRUD)</span>
+            </a>
+            <a href="layanan.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+                <span>Layanan Purna Jual</span>
+            </a>
+            <a href="pengguna.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>Daftar Pengguna</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-white/10 space-y-2">
+            <a href="../index.html" class="w-full bg-white text-gray-900 hover:bg-gray-100 text-xs font-extrabold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i data-lucide="store" class="w-4 h-4 text-brand-gold"></i>
+                <span>Beralih ke Toko (Pembeli)</span>
+            </a>
+            <a href="../login.html" class="w-full text-red-400 hover:bg-white/5 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Keluar</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+        <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between gap-4">
+            <h1 class="text-base sm:text-lg font-extrabold text-gray-900 truncate">Dashboard Admin</h1>
+            <div class="flex items-center gap-3 text-xs">
+                <span class="hidden sm:inline text-gray-500">Masuk sebagai <strong class="text-gray-900">admin</strong></span>
+                <a href="../keranjang.html" class="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-3 py-1.5 rounded-lg transition">
+                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                    <span id="adminCartCount">Keranjang (0)</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="p-6 flex-1 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                    <div class="text-[11px] font-bold text-gray-400 uppercase">Menunggu Validasi Bayar</div>
+                    <div id="statPending" class="text-2xl font-extrabold text-amber-600 mt-1">0 Pesanan</div>
+                    <a href="pesanan.html?bayar=Menunggu+Validasi" class="text-[11px] font-bold text-brand-gold hover:underline mt-2 inline-block">Validasi Sekarang &rarr;</a>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                    <div class="text-[11px] font-bold text-gray-400 uppercase">Pendapatan Tervalidasi</div>
+                    <div id="statRevenue" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</div>
+                    <div id="statTotalOrders" class="text-[11px] text-gray-500 mt-2">Total 0 pesanan masuk</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                    <div class="text-[11px] font-bold text-gray-400 uppercase">Total Produk</div>
+                    <div id="statProducts" class="text-2xl font-extrabold text-gray-900 mt-1">0 Item</div>
+                    <a href="produk.html" class="text-[11px] font-bold text-brand-gold hover:underline mt-2 inline-block">Kelola Produk &rarr;</a>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                    <div class="text-[11px] font-bold text-gray-400 uppercase">Tiket Purna Jual Aktif</div>
+                    <div id="statTickets" class="text-2xl font-extrabold text-gray-900 mt-1">0 Tiket</div>
+                    <a href="layanan.html" class="text-[11px] font-bold text-brand-gold hover:underline mt-2 inline-block">Lihat Tiket &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-sm font-extrabold text-gray-900">Mode Simulasi Pembelian (Switch Role)</h2>
+                    <p class="text-xs text-gray-500 mt-0.5">Beralih ke halaman toko untuk menguji tambah ke keranjang, checkout, dan pembayaran secara langsung.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="../index.html" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">Buka Beranda Toko</a>
+                    <a href="../katalog.html" class="bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold px-4 py-2.5 rounded-xl transition">Buka Katalog</a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-extrabold text-gray-900">Pesanan Terbaru</h2>
+                    <a href="pesanan.html" class="text-xs font-bold text-brand-gold hover:underline">Lihat Semua &rarr;</a>
+                </div>
+                <div id="recentOrdersTable"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            KitchenApp.updateCartBadge();
+            const orders = KitchenApp.getOrders();
+            const products = KitchenApp.getProducts();
+            const tickets = KitchenApp.getTickets();
+
+            const pending = orders.filter(o => o.payment_status === 'Menunggu Validasi').length;
+            const revenue = orders.filter(o => o.payment_status === 'Tervalidasi').reduce((s, o) => s + Number(o.total || 0), 0);
+            const activeTickets = tickets.filter(t => t.status !== 'Selesai').length;
+
+            document.getElementById('statPending').textContent = `${pending} Pesanan`;
+            document.getElementById('statRevenue').textContent = KitchenApp.formatRupiah(revenue);
+            document.getElementById('statTotalOrders').textContent = `Total ${orders.length} pesanan masuk`;
+            document.getElementById('statProducts').textContent = `${products.length} Item`;
+            document.getElementById('statTickets').textContent = `${activeTickets} Tiket`;
+
+            const tableEl = document.getElementById('recentOrdersTable');
+            if (orders.length === 0) {
+                tableEl.innerHTML = `<p class="text-xs text-gray-500 py-4">Belum ada pesanan masuk.</p>`;
+            } else {
+                tableEl.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="text-[11px] text-gray-400 uppercase border-b border-gray-100">
+                                <tr>
+                                    <th class="py-2.5 pr-4">Nomor PO</th>
+                                    <th class="py-2.5 pr-4">Pembeli</th>
+                                    <th class="py-2.5 pr-4">Total</th>
+                                    <th class="py-2.5 pr-4">Pembayaran</th>
+                                    <th class="py-2.5">Status Pesanan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                ${orders.slice(0, 5).map(o => {
+                                    const badge = o.payment_status === 'Tervalidasi' ? 'bg-emerald-100 text-emerald-800' : (o.payment_status === 'Ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800');
+                                    return `
+                                    <tr>
+                                        <td class="py-3 pr-4 font-extrabold text-gray-900">#${KitchenApp.escapeHtml(o.id)}</td>
+                                        <td class="py-3 pr-4 text-gray-700">${KitchenApp.escapeHtml(o.recipient)}</td>
+                                        <td class="py-3 pr-4 font-bold text-gray-900">${KitchenApp.formatRupiah(o.total)}</td>
+                                        <td class="py-3 pr-4"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badge}">${KitchenApp.escapeHtml(o.payment_status)}</span></td>
+                                        <td class="py-3 font-semibold text-gray-700">${KitchenApp.escapeHtml(o.status)}</td>
+                                    </tr>`;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

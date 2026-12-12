@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Produk - KIT/CHEN</title>
+    <link rel="icon" href="../favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            goldLight: '#FEF6EC',
+                            dark: '#0A0A0A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body min-h-screen flex flex-col lg:flex-row antialiased">
+
+    <aside class="w-full lg:w-64 bg-brand-dark text-white flex flex-col shrink-0">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <a href="dashboard.html" class="flex flex-col leading-none">
+                <span class="text-lg font-extrabold tracking-tight">KIT<span class="text-amber-500">/</span>CHEN</span>
+                <span class="text-[10px] font-bold tracking-wider text-amber-400 uppercase mt-0.5">PANEL ADMIN</span>
+            </a>
+            <a href="../index.html" class="lg:hidden text-xs font-bold bg-amber-600 px-3 py-1.5 rounded-lg">Ke Toko</a>
+        </div>
+
+        <nav class="p-4 space-y-1 flex-1 text-xs font-semibold">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="pesanan.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                <span>Validasi &amp; Pesanan</span>
+            </a>
+            <a href="produk.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition bg-amber-600 text-white font-bold">
+                <i data-lucide="package" class="w-4 h-4"></i>
+                <span>Kelola Produk (CRUD)</span>
+            </a>
+            <a href="layanan.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+                <span>Layanan Purna Jual</span>
+            </a>
+            <a href="pengguna.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-gray-300 hover:bg-white/10 hover:text-white">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>Daftar Pengguna</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-white/10 space-y-2">
+            <a href="../index.html" class="w-full bg-white text-gray-900 hover:bg-gray-100 text-xs font-extrabold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i data-lucide="store" class="w-4 h-4 text-brand-gold"></i>
+                <span>Beralih ke Toko (Pembeli)</span>
+            </a>
+            <a href="../login.html" class="w-full text-red-400 hover:bg-white/5 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Keluar</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+        <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between gap-4">
+            <h1 id="pageTitle" class="text-base sm:text-lg font-extrabold text-gray-900 truncate">Tambah Produk Baru</h1>
+            <div class="flex items-center gap-3 text-xs">
+                <span class="hidden sm:inline text-gray-500">Masuk sebagai <strong class="text-gray-900">admin</strong></span>
+                <a href="../keranjang.html" class="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-3 py-1.5 rounded-lg transition">
+                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                    <span id="adminCartCount">Keranjang (0)</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="p-6 flex-1 space-y-6">
+            <div class="max-w-3xl bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                    <h2 id="formHeading" class="text-base font-extrabold text-gray-900">Tambah Produk Baru</h2>
+                    <a href="produk.html" class="text-xs font-bold text-gray-500 hover:text-gray-900">&larr; Kembali</a>
+                </div>
+
+                <form onsubmit="saveProduct(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Kode SKU</label>
+                            <input type="text" id="kode_sku" required placeholder="Contoh: ESP-PRO-2G" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Kategori</label>
+                            <select id="kategori" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                                <option value="espresso">Mesin Kopi &amp; Barista</option>
+                                <option value="cooking">Kompor &amp; Heavy Cooking</option>
+                                <option value="stainless">Stainless Prep &amp; Table</option>
+                                <option value="chiller">Chiller &amp; Freezer</option>
+                                <option value="bakery">Mesin Bakery &amp; Oven</option>
+                                <option value="utensils">Pisau &amp; Peralatan Dapur</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Nama Produk</label>
+                        <input type="text" id="nama_produk" required placeholder="Nama lengkap peralatan dapur" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Deskripsi</label>
+                        <textarea id="deskripsi" rows="3" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs outline-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Harga Satuan (Rp)</label>
+                            <input type="number" id="harga" required min="1" value="0" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Harga Grosir (Rp)</label>
+                            <input type="number" id="harga_grosir" min="0" value="0" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Min. Unit Grosir</label>
+                            <input type="number" id="min_grosir" min="1" value="2" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Stok</label>
+                            <input type="number" id="stok" min="0" required value="10" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Badge Label</label>
+                            <input type="text" id="badge" value="READY STOCK" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Garansi</label>
+                            <input type="text" id="garansi" value="1 Tahun Garansi Resmi" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Unggah Gambar dari Folder (Opsional)</label>
+                            <input type="file" accept="image/*" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs outline-none file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-dark file:text-white cursor-pointer">
+                            <p class="text-[11px] text-gray-400 mt-1">Jika diunggah, gambar lokal akan diprioritaskan.</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Atau URL Gambar Produk</label>
+                            <input type="text" id="gambar" placeholder="https://..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs outline-none">
+                        </div>
+                    </div>
+
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-gray-700 cursor-pointer">
+                        <input type="checkbox" id="siap_grafir" class="rounded accent-amber-700">
+                        <span>Mendukung Kustomisasi Grafir Logo</span>
+                    </label>
+
+                    <div class="pt-2">
+                        <button type="submit" id="submitBtn" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-bold px-6 py-3 rounded-xl cursor-pointer transition">
+                            Tambah Produk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        let editId = null;
+        document.addEventListener('DOMContentLoaded', () => {
+            KitchenApp.updateCartBadge();
+            const params = new URLSearchParams(window.location.search);
+            const idParam = Number(params.get('id'));
+            if (idParam) {
+                const p = KitchenApp.getProducts().find(x => x.id === idParam);
+                if (p) {
+                    editId = p.id;
+                    document.getElementById('pageTitle').textContent = 'Edit Produk';
+                    document.getElementById('formHeading').textContent = 'Edit Produk';
+                    document.getElementById('submitBtn').textContent = 'Simpan Perubahan';
+                    document.getElementById('kode_sku').value = p.sku;
+                    document.getElementById('kategori').value = p.category;
+                    document.getElementById('nama_produk').value = p.name;
+                    document.getElementById('deskripsi').value = p.desc;
+                    document.getElementById('harga').value = p.price;
+                    document.getElementById('harga_grosir').value = p.wholesale_price;
+                    document.getElementById('min_grosir').value = p.wholesale_min;
+                    document.getElementById('stok').value = p.stock;
+                    document.getElementById('badge').value = p.badge;
+                    document.getElementById('garansi').value = p.warranty;
+                    document.getElementById('gambar').value = p.img;
+                    document.getElementById('siap_grafir').checked = !!p.engrave_ready;
+                }
+            }
+            lucide.createIcons();
+        });
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const products = KitchenApp.getProducts().slice();
+            const catSlug = document.getElementById('kategori').value;
+            const catObj = window.KITCHEN_DATA.categories.find(c => c.slug === catSlug);
+            const data = {
+                id: editId || (Math.max(0, ...products.map(p => p.id)) + 1),
+                sku: document.getElementById('kode_sku').value.trim().toUpperCase(),
+                category: catSlug,
+                category_name: catObj ? catObj.name : catSlug,
+                name: document.getElementById('nama_produk').value.trim(),
+                desc: document.getElementById('deskripsi').value.trim(),
+                price: Number(document.getElementById('harga').value),
+                wholesale_price: Number(document.getElementById('harga_grosir').value) || Number(document.getElementById('harga').value),
+                wholesale_min: Math.max(1, Number(document.getElementById('min_grosir').value)),
+                stock: Number(document.getElementById('stok').value),
+                badge: document.getElementById('badge').value.trim() || 'READY STOCK',
+                warranty: document.getElementById('garansi').value.trim() || '1 Tahun Garansi Resmi',
+                img: document.getElementById('gambar').value.trim() || 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
+                engrave_ready: document.getElementById('siap_grafir').checked,
+                rating: '4.9',
+                reviews: 24
+            };
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx >= 0) products[idx] = data;
+            } else {
+                products.push(data);
+            }
+            KitchenApp.saveProducts(products);
+            window.location.href = 'produk.html';
+        }
+    </script>
+</body>
+</html>

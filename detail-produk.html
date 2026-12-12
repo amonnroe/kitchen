@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - KIT/CHEN</title>
+    <link rel="icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            goldLight: '#FEF6EC',
+                            goldBorder: '#F5DEC0',
+                            dark: '#0A0A0A',
+                            surface: '#F6F6F6',
+                            muted: '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex flex-col leading-none shrink-0">
+                <span class="text-xl font-extrabold tracking-tight text-gray-900">KIT<span class="text-brand-gold">/</span>CHEN</span>
+                <span class="text-[10px] font-bold tracking-wider text-brand-gold uppercase mt-0.5">ALAT DAPUR PILIHAN</span>
+            </a>
+            <form action="katalog.html" method="get" class="hidden md:flex flex-1 max-w-2xl items-center bg-gray-100 rounded-xl p-1 border border-gray-200 focus-within:border-gray-400 focus-within:bg-white transition">
+                <select name="kategori" class="bg-transparent text-xs font-semibold text-gray-700 px-3 py-2 outline-none border-r border-gray-300 cursor-pointer">
+                    <option value="">Semua Kategori</option>
+                    <option value="espresso">Mesin Kopi & Barista</option>
+                    <option value="cooking">Kompor & Heavy Cooking</option>
+                    <option value="stainless">Stainless Prep & Table</option>
+                    <option value="chiller">Chiller & Freezer</option>
+                    <option value="bakery">Mesin Bakery & Oven</option>
+                    <option value="utensils">Pisau & Peralatan Dapur</option>
+                </select>
+                <div class="flex items-center flex-1 px-3">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 mr-2"></i>
+                    <input type="text" name="q" placeholder="Cari peralatan dapur, SKU, atau kategori..." class="w-full bg-transparent text-sm text-gray-800 placeholder-gray-400 outline-none">
+                </div>
+                <button type="submit" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span>Cari</span>
+                </button>
+            </form>
+            <div id="headerUserSection" class="flex items-center gap-2 sm:gap-3 shrink-0"></div>
+        </div>
+        <nav class="border-t border-gray-100 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center gap-6 sm:gap-8 text-xs font-semibold text-gray-600 overflow-x-auto">
+                <a href="index.html" class="hover:text-brand-gold transition whitespace-nowrap">Beranda</a>
+                <a href="katalog.html" class="hover:text-brand-gold transition whitespace-nowrap text-brand-gold font-bold">Katalog Produk</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-brand-gold transition whitespace-nowrap">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-brand-gold transition whitespace-nowrap">Layanan Purna Jual</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1">
+        <div id="productDetailContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8"></div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div><span class="font-bold text-gray-900">KIT/CHEN</span> &mdash; E-Commerce Peralatan Dapur Komersial &copy; 2026.</div>
+            <div class="flex items-center gap-6">
+                <a href="katalog.html" class="hover:text-gray-900">Katalog</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-gray-900">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-gray-900">Garansi &amp; Servis</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartToast" class="fixed bottom-5 right-5 z-50 hidden bg-brand-dark text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="cartToastMsg">Ditambahkan ke keranjang</span>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        function adjustQty(delta) {
+            const input = document.getElementById('qtyInput');
+            input.value = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+        }
+
+        function addDetailToCart(sku) {
+            const qty = parseInt(document.getElementById('qtyInput')?.value, 10) || 1;
+            const engraving = document.getElementById('engravingInput')?.value || '';
+            KitchenApp.addToCart(sku, qty, engraving);
+        }
+
+        function buyDetailNow(sku) {
+            const qty = parseInt(document.getElementById('qtyInput')?.value, 10) || 1;
+            const engraving = document.getElementById('engravingInput')?.value || '';
+            KitchenApp.buyNow(sku, qty, engraving);
+        }
+
+        function switchTab(name, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + name).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold cursor-pointer';
+            });
+            btn.className = 'tab-btn px-4 py-2 rounded-lg bg-brand-dark text-white text-xs font-bold cursor-pointer';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const skuParam = params.get('sku') || 'ESP-PRO-2G';
+            const products = KitchenApp.getProducts();
+            const product = KitchenApp.findProduct(skuParam) || products[0];
+
+            document.title = `${product.name} - KIT/CHEN`;
+            const related = products.filter(p => p.sku !== product.sku).slice(0, 3);
+
+            const specs = {
+                'SKU': product.sku,
+                'Kategori': product.category_name,
+                'Stok Tersedia': `${product.stock} unit`,
+                'Garansi': product.warranty
+            };
+
+            const container = document.getElementById('productDetailContainer');
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+                    <div class="flex items-center gap-2">
+                        <a href="index.html" class="hover:text-gray-900">Beranda</a>
+                        <span>&rsaquo;</span>
+                        <a href="katalog.html?kategori=${encodeURIComponent(product.category)}" class="hover:text-gray-900">${KitchenApp.escapeHtml(product.category_name)}</a>
+                        <span>&rsaquo;</span>
+                        <span class="font-bold text-gray-900">${KitchenApp.escapeHtml(product.name)}</span>
+                    </div>
+                    <span class="font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-md">SKU: ${KitchenApp.escapeHtml(product.sku)}</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 aspect-[4/3]">
+                            <img id="mainProductImg" src="${KitchenApp.escapeHtml(product.img)}" alt="${KitchenApp.escapeHtml(product.name)}" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="bg-brand-dark text-white text-[10px] font-bold px-3 py-1 rounded uppercase">${KitchenApp.escapeHtml(product.badge)}</span>
+                                ${product.engrave_ready ? '<span class="bg-brand-gold text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Siap Grafir</span>' : ''}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
+                            <div class="flex gap-2 border-b border-gray-100 pb-3">
+                                <button type="button" onclick="switchTab('desc', this)" class="tab-btn px-4 py-2 rounded-lg bg-brand-dark text-white text-xs font-bold cursor-pointer">Deskripsi</button>
+                                <button type="button" onclick="switchTab('specs', this)" class="tab-btn px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold cursor-pointer">Spesifikasi</button>
+                            </div>
+
+                            <div id="tab-desc" class="tab-panel space-y-2">
+                                <h3 class="text-sm font-extrabold text-gray-900">Tentang Produk</h3>
+                                <p class="text-xs text-gray-600 leading-relaxed">${KitchenApp.escapeHtml(product.desc)}</p>
+                                <div class="pt-2 text-xs text-gray-600">
+                                    <span class="font-bold text-gray-900">Garansi:</span> ${KitchenApp.escapeHtml(product.warranty)}
+                                </div>
+                            </div>
+
+                            <div id="tab-specs" class="tab-panel hidden">
+                                <dl class="divide-y divide-gray-100 text-xs">
+                                    ${Object.entries(specs).map(([k, v]) => `
+                                        <div class="py-2.5 flex justify-between gap-4">
+                                            <dt class="text-gray-500 font-medium">${KitchenApp.escapeHtml(k)}</dt>
+                                            <dd class="text-gray-900 font-bold text-right">${KitchenApp.escapeHtml(v)}</dd>
+                                        </div>
+                                    `).join('')}
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
+                            <div>
+                                <div class="flex items-center gap-1.5 text-amber-500 text-xs mb-1.5">
+                                    <span>★</span>
+                                    <span class="font-bold text-gray-800">${KitchenApp.escapeHtml(product.rating)}</span>
+                                    <span class="text-gray-400">(${Number(product.reviews)} ulasan)</span>
+                                </div>
+                                <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900 leading-snug">${KitchenApp.escapeHtml(product.name)}</h1>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-500">Harga Satuan</span>
+                                    <span class="text-lg font-extrabold text-gray-900">${KitchenApp.formatRupiah(product.price)}</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs border-t border-gray-200 pt-2">
+                                    <span class="text-gray-600 font-semibold">Harga Grosir (&ge; ${Number(product.wholesale_min)} unit)</span>
+                                    <span class="text-sm font-extrabold text-brand-gold">${KitchenApp.formatRupiah(product.wholesale_price)} / unit</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Jumlah Unit</label>
+                                    <div class="inline-flex items-center border border-gray-300 rounded-xl overflow-hidden">
+                                        <button type="button" onclick="adjustQty(-1)" class="px-3.5 py-2 text-sm font-bold hover:bg-gray-100 cursor-pointer">-</button>
+                                        <input type="number" id="qtyInput" value="1" min="1" class="w-14 text-center text-sm font-extrabold outline-none">
+                                        <button type="button" onclick="adjustQty(1)" class="px-3.5 py-2 text-sm font-bold hover:bg-gray-100 cursor-pointer">+</button>
+                                    </div>
+                                </div>
+
+                                ${product.engrave_ready ? `
+                                    <div id="grafir">
+                                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Catatan Grafir Logo / Teks (Opsional)</label>
+                                        <input type="text" id="engravingInput" placeholder="Contoh: Logo Kafe Senja (Gratis)" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-brand-gold">
+                                    </div>
+                                ` : ''}
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <button type="button" onclick="addDetailToCart('${KitchenApp.escapeHtml(product.sku)}')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                        <span>Tambah Keranjang</span>
+                                    </button>
+                                    <button type="button" onclick="buyDetailNow('${KitchenApp.escapeHtml(product.sku)}')" class="w-full bg-brand-dark hover:bg-gray-800 text-white text-xs font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                                        <span>Pesan Sekarang</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="space-y-4 pt-4">
+                    <h2 class="text-lg font-extrabold text-gray-900">Produk Lainnya</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${related.map(p => KitchenApp.renderProductCard(p)).join('')}
+                    </div>
+                </section>
+            `;
+
+            KitchenApp.initHeader();
+        });
+    </script>
+</body>
+</html>

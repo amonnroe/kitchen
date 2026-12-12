@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun Baru - KIT/CHEN</title>
+    <link rel="icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            dark: '#0A0A0A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body min-h-screen flex items-center justify-center p-4 antialiased">
+    <div class="w-full max-w-[440px] bg-white rounded-2xl border border-gray-200/80 shadow-sm p-8 sm:p-10">
+        <div class="text-center mb-7">
+            <a href="index.html" class="inline-block text-sm font-extrabold tracking-tight text-gray-900 mb-1">
+                KIT<span class="text-brand-gold">/</span>CHEN
+            </a>
+            <h1 class="text-2xl font-extrabold text-gray-900 tracking-tight">Daftar Akun Baru</h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1.5">Buat akun untuk mulai berbelanja dan melacak pesanan Anda</p>
+        </div>
+
+        <form onsubmit="handleRegister(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-800 mb-1.5">Nama Lengkap</label>
+                <div class="relative flex items-center">
+                    <i data-lucide="user" class="w-4 h-4 text-gray-400 absolute left-3.5"></i>
+                    <input type="text" name="nama_lengkap" required placeholder="Nama lengkap Anda"
+                        class="w-full bg-gray-100/80 border border-gray-200/80 focus:border-gray-400 focus:bg-white rounded-xl pl-10 pr-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-800 mb-1.5">Email atau Nomor Ponsel</label>
+                <div class="relative flex items-center">
+                    <i data-lucide="mail" class="w-4 h-4 text-gray-400 absolute left-3.5"></i>
+                    <input type="text" name="kontak" required placeholder="nama@email.com atau 0812xxxx"
+                        class="w-full bg-gray-100/80 border border-gray-200/80 focus:border-gray-400 focus:bg-white rounded-xl pl-10 pr-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-800 mb-1.5">Kata Sandi</label>
+                <div class="relative flex items-center">
+                    <i data-lucide="lock" class="w-4 h-4 text-gray-400 absolute left-3.5"></i>
+                    <input type="password" id="reg_password" name="password" minlength="8" required placeholder="Minimal 8 karakter"
+                        class="w-full bg-gray-100/80 border border-gray-200/80 focus:border-gray-400 focus:bg-white rounded-xl pl-10 pr-10 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition">
+                    <button type="button" onclick="togglePassword('reg_password', this)" class="absolute right-3.5 text-gray-400 hover:text-gray-700 cursor-pointer">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-800 mb-1.5">Konfirmasi Kata Sandi</label>
+                <div class="relative flex items-center">
+                    <i data-lucide="lock" class="w-4 h-4 text-gray-400 absolute left-3.5"></i>
+                    <input type="password" id="reg_password_confirm" name="password_confirm" minlength="8" required placeholder="Ulangi kata sandi"
+                        class="w-full bg-gray-100/80 border border-gray-200/80 focus:border-gray-400 focus:bg-white rounded-xl pl-10 pr-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-dark hover:bg-gray-800 text-white font-semibold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer mt-2">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>Daftar Akun</span>
+            </button>
+        </form>
+
+        <p class="text-center text-xs text-gray-600 mt-6">
+            Sudah punya akun? <a href="login.html" class="font-bold text-brand-gold hover:underline">Masuk di sini</a>
+        </p>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        lucide.createIcons();
+        function togglePassword(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            const iconEl = btnEl.querySelector('i');
+            if (!input || !iconEl) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            iconEl.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
+            lucide.createIcons();
+        }
+        function handleRegister(e) {
+            e.preventDefault();
+            const f = e.target;
+            KitchenApp.saveUser({
+                name: f.nama_lengkap.value.trim(),
+                username: f.nama_lengkap.value.trim().toLowerCase().replace(/\s+/g, ''),
+                email: f.kontak.value.includes('@') ? f.kontak.value.trim() : 'pelanggan@kitchen.id',
+                phone: f.kontak.value.includes('@') ? '081234567890' : f.kontak.value.trim(),
+                business: 'Bisnis Kuliner Anda',
+                address: 'Jl. Jenderal Sudirman No. 88, Jakarta Pusat',
+                role: 'customer'
+            });
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

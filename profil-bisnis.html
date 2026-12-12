@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Bisnis - KIT/CHEN</title>
+    <link rel="icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            goldLight: '#FEF6EC',
+                            goldBorder: '#F5DEC0',
+                            dark: '#0A0A0A',
+                            surface: '#F6F6F6',
+                            muted: '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex flex-col leading-none shrink-0">
+                <span class="text-xl font-extrabold tracking-tight text-gray-900">KIT<span class="text-brand-gold">/</span>CHEN</span>
+                <span class="text-[10px] font-bold tracking-wider text-brand-gold uppercase mt-0.5">ALAT DAPUR PILIHAN</span>
+            </a>
+            <form action="katalog.html" method="get" class="hidden md:flex flex-1 max-w-2xl items-center bg-gray-100 rounded-xl p-1 border border-gray-200 focus-within:border-gray-400 focus-within:bg-white transition">
+                <select name="kategori" class="bg-transparent text-xs font-semibold text-gray-700 px-3 py-2 outline-none border-r border-gray-300 cursor-pointer">
+                    <option value="">Semua Kategori</option>
+                    <option value="espresso">Mesin Kopi & Barista</option>
+                    <option value="cooking">Kompor & Heavy Cooking</option>
+                    <option value="stainless">Stainless Prep & Table</option>
+                    <option value="chiller">Chiller & Freezer</option>
+                    <option value="bakery">Mesin Bakery & Oven</option>
+                    <option value="utensils">Pisau & Peralatan Dapur</option>
+                </select>
+                <div class="flex items-center flex-1 px-3">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 mr-2"></i>
+                    <input type="text" name="q" placeholder="Cari peralatan dapur, SKU, atau kategori..." class="w-full bg-transparent text-sm text-gray-800 placeholder-gray-400 outline-none">
+                </div>
+                <button type="submit" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span>Cari</span>
+                </button>
+            </form>
+            <div id="headerUserSection" class="flex items-center gap-2 sm:gap-3 shrink-0"></div>
+        </div>
+        <nav class="border-t border-gray-100 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center gap-6 sm:gap-8 text-xs font-semibold text-gray-600 overflow-x-auto">
+                <a href="index.html" class="hover:text-brand-gold transition whitespace-nowrap">Beranda</a>
+                <a href="katalog.html" class="hover:text-brand-gold transition whitespace-nowrap">Katalog Produk</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-brand-gold transition whitespace-nowrap">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-brand-gold transition whitespace-nowrap">Layanan Purna Jual</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+            <div id="alertBox" class="hidden mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span>Profil bisnis berhasil diperbarui.</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <aside class="md:col-span-4 bg-white rounded-2xl border border-gray-200 p-6 text-center space-y-3">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gray-100 flex items-center justify-center text-gray-800">
+                        <i data-lucide="user" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h1 id="profileName" class="text-lg font-extrabold text-gray-900">Pelanggan</h1>
+                        <p id="profileEmail" class="text-xs text-gray-500">-</p>
+                        <p id="profileBusiness" class="text-xs font-semibold text-brand-gold mt-1">-</p>
+                    </div>
+                    <div class="border-t border-gray-100 pt-3 flex justify-between text-xs">
+                        <span class="text-gray-500">Total Pesanan</span>
+                        <a href="riwayat-pesanan.html" id="profileOrderCount" class="font-extrabold text-brand-gold hover:underline">0 Pesanan</a>
+                    </div>
+                    <a href="login.html" class="block w-full bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold py-2.5 rounded-xl transition">
+                        Keluar
+                    </a>
+                </aside>
+
+                <form onsubmit="saveProfile(event)" class="md:col-span-8 bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
+                    <h2 class="text-base font-extrabold text-gray-900">Informasi Akun &amp; Alamat</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="inputName" name="name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Nama Usaha / Kafe</label>
+                            <input type="text" id="inputBusiness" name="business" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Email</label>
+                            <input type="email" id="inputEmail" name="email" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Nomor Telepon</label>
+                            <input type="text" id="inputPhone" name="phone" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Alamat Pengiriman Utama</label>
+                        <textarea id="inputAddress" name="address" rows="2" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-bold px-5 py-3 rounded-xl cursor-pointer transition">
+                        Simpan Perubahan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div><span class="font-bold text-gray-900">KIT/CHEN</span> &mdash; E-Commerce Peralatan Dapur Komersial &copy; 2026.</div>
+            <div class="flex items-center gap-6">
+                <a href="katalog.html" class="hover:text-gray-900">Katalog</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-gray-900">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-gray-900">Garansi &amp; Servis</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartToast" class="fixed bottom-5 right-5 z-50 hidden bg-brand-dark text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="cartToastMsg">Ditambahkan ke keranjang</span>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        function loadProfile() {
+            const u = KitchenApp.getUser();
+            document.getElementById('profileName').textContent = u.name;
+            document.getElementById('profileEmail').textContent = u.email;
+            document.getElementById('profileBusiness').textContent = u.business;
+            document.getElementById('profileOrderCount').textContent = `${KitchenApp.getOrders().length} Pesanan`;
+
+            document.getElementById('inputName').value = u.name;
+            document.getElementById('inputBusiness').value = u.business;
+            document.getElementById('inputEmail').value = u.email;
+            document.getElementById('inputPhone').value = u.phone;
+            document.getElementById('inputAddress').value = u.address;
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            const u = KitchenApp.getUser();
+            u.name = document.getElementById('inputName').value.trim();
+            u.business = document.getElementById('inputBusiness').value.trim();
+            u.email = document.getElementById('inputEmail').value.trim();
+            u.phone = document.getElementById('inputPhone').value.trim();
+            u.address = document.getElementById('inputAddress').value.trim();
+            KitchenApp.saveUser(u);
+            loadProfile();
+            KitchenApp.initHeader();
+            document.getElementById('alertBox').classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            KitchenApp.initHeader();
+            loadProfile();
+        });
+    </script>
+</body>
+</html>

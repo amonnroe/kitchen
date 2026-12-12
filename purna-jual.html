@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Purna Jual &amp; Garansi - KIT/CHEN</title>
+    <link rel="icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#9A5B13',
+                            goldLight: '#FEF6EC',
+                            goldBorder: '#F5DEC0',
+                            dark: '#0A0A0A',
+                            surface: '#F6F6F6',
+                            muted: '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex flex-col leading-none shrink-0">
+                <span class="text-xl font-extrabold tracking-tight text-gray-900">KIT<span class="text-brand-gold">/</span>CHEN</span>
+                <span class="text-[10px] font-bold tracking-wider text-brand-gold uppercase mt-0.5">ALAT DAPUR PILIHAN</span>
+            </a>
+            <form action="katalog.html" method="get" class="hidden md:flex flex-1 max-w-2xl items-center bg-gray-100 rounded-xl p-1 border border-gray-200 focus-within:border-gray-400 focus-within:bg-white transition">
+                <select name="kategori" class="bg-transparent text-xs font-semibold text-gray-700 px-3 py-2 outline-none border-r border-gray-300 cursor-pointer">
+                    <option value="">Semua Kategori</option>
+                    <option value="espresso">Mesin Kopi & Barista</option>
+                    <option value="cooking">Kompor & Heavy Cooking</option>
+                    <option value="stainless">Stainless Prep & Table</option>
+                    <option value="chiller">Chiller & Freezer</option>
+                    <option value="bakery">Mesin Bakery & Oven</option>
+                    <option value="utensils">Pisau & Peralatan Dapur</option>
+                </select>
+                <div class="flex items-center flex-1 px-3">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 mr-2"></i>
+                    <input type="text" name="q" placeholder="Cari peralatan dapur, SKU, atau kategori..." class="w-full bg-transparent text-sm text-gray-800 placeholder-gray-400 outline-none">
+                </div>
+                <button type="submit" class="bg-brand-dark hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span>Cari</span>
+                </button>
+            </form>
+            <div id="headerUserSection" class="flex items-center gap-2 sm:gap-3 shrink-0"></div>
+        </div>
+        <nav class="border-t border-gray-100 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center gap-6 sm:gap-8 text-xs font-semibold text-gray-600 overflow-x-auto">
+                <a href="index.html" class="hover:text-brand-gold transition whitespace-nowrap">Beranda</a>
+                <a href="katalog.html" class="hover:text-brand-gold transition whitespace-nowrap">Katalog Produk</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-brand-gold transition whitespace-nowrap">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-brand-gold transition whitespace-nowrap text-brand-gold font-bold">Layanan Purna Jual</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+            <div id="alertBox" class="hidden mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span id="alertMsg"></span>
+            </div>
+
+            <!-- Header & Search Ticket -->
+            <section class="bg-white rounded-2xl border border-gray-200 p-8 text-center space-y-4">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Layanan Purna Jual &amp; Garansi</h1>
+                <p class="text-xs sm:text-sm text-gray-500 max-w-xl mx-auto">
+                    Ajukan klaim garansi, jadwalkan servis berkala, atau pantau status tiket perbaikan peralatan Anda.
+                </p>
+
+                <form action="purna-jual.html" method="get" class="max-w-lg mx-auto">
+                    <div class="flex items-center bg-gray-50 border border-gray-300 focus-within:border-brand-gold rounded-xl p-1">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 ml-3 mr-2"></i>
+                        <input type="text" id="ticketSearchInput" name="tiket" placeholder="Cari nomor tiket atau nama produk..." class="w-full text-xs bg-transparent outline-none">
+                        <button type="submit" class="bg-brand-dark text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">Cari</button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Form Pengajuan -->
+                <form onsubmit="submitTicket(event)" class="lg:col-span-5 bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
+                    <h2 class="text-base font-extrabold text-gray-900">Ajukan Layanan / Klaim Garansi</h2>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Produk</label>
+                        <select id="ticketProductSelect" name="product" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none"></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Jenis Layanan</label>
+                        <select name="type" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none">
+                            <option value="Klaim Garansi Kerusakan Komponen">Klaim Garansi Kerusakan Komponen</option>
+                            <option value="Jadwal Servis Berkala & Kalibrasi">Jadwal Servis Berkala &amp; Kalibrasi</option>
+                            <option value="Permintaan Suku Cadang">Permintaan Suku Cadang</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Catatan Kendala</label>
+                        <textarea name="notes" rows="3" placeholder="Jelaskan kendala atau kebutuhan servis..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-dark hover:bg-gray-800 text-white text-xs font-bold py-3 rounded-xl cursor-pointer transition">
+                        Kirim Permohonan
+                    </button>
+                </form>
+
+                <!-- Daftar Tiket -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
+                    <h2 class="text-base font-extrabold text-gray-900">Daftar Tiket Layanan</h2>
+                    <div id="ticketListContainer"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div><span class="font-bold text-gray-900">KIT/CHEN</span> &mdash; E-Commerce Peralatan Dapur Komersial &copy; 2026.</div>
+            <div class="flex items-center gap-6">
+                <a href="katalog.html" class="hover:text-gray-900">Katalog</a>
+                <a href="kustomisasi-grafir.html" class="hover:text-gray-900">Kustomisasi Grafir</a>
+                <a href="purna-jual.html" class="hover:text-gray-900">Garansi &amp; Servis</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartToast" class="fixed bottom-5 right-5 z-50 hidden bg-brand-dark text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="cartToastMsg">Ditambahkan ke keranjang</span>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        function renderTickets() {
+            const params = new URLSearchParams(window.location.search);
+            const q = (params.get('tiket') || '').trim().toLowerCase();
+            document.getElementById('ticketSearchInput').value = params.get('tiket') || '';
+
+            let tickets = KitchenApp.getTickets();
+            if (q) {
+                tickets = tickets.filter(t => t.id.toLowerCase().includes(q) || t.product.toLowerCase().includes(q));
+            }
+
+            const container = document.getElementById('ticketListContainer');
+            if (tickets.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-500 py-6 text-center">Belum ada tiket layanan yang ditemukan.</p>`;
+                return;
+            }
+            container.innerHTML = `<div class="divide-y divide-gray-100 space-y-3">` +
+                tickets.map(t => `
+                    <div class="pt-3 first:pt-0 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-gray-900">#${KitchenApp.escapeHtml(t.id)} — ${KitchenApp.escapeHtml(t.type)}</span>
+                            <span class="bg-brand-goldLight text-brand-gold text-[10px] font-bold px-2.5 py-0.5 rounded-full">${KitchenApp.escapeHtml(t.status)}</span>
+                        </div>
+                        <div class="text-xs font-semibold text-gray-700">${KitchenApp.escapeHtml(t.product)}</div>
+                        <p class="text-[11px] text-gray-500">${KitchenApp.escapeHtml(t.notes)} • ${KitchenApp.escapeHtml(t.date)}</p>
+                    </div>
+                `).join('') + `</div>`;
+        }
+
+        function submitTicket(e) {
+            e.preventDefault();
+            const form = e.target;
+            const user = KitchenApp.getUser();
+            const id = 'TKT-2026-' + Math.floor(100 + Math.random() * 900);
+            const tickets = KitchenApp.getTickets();
+            tickets.unshift({
+                id,
+                product: form.product.value,
+                customer: user ? user.name : 'Pelanggan',
+                type: form.type.value,
+                notes: form.notes.value.trim() || 'Permintaan pengecekan unit.',
+                status: 'Menunggu Konfirmasi',
+                technician_notes: '',
+                date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            });
+            KitchenApp.saveTickets(tickets);
+            form.reset();
+            const alertBox = document.getElementById('alertBox');
+            document.getElementById('alertMsg').textContent = `Tiket layanan #${id} berhasil diajukan.`;
+            alertBox.classList.remove('hidden');
+            renderTickets();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            KitchenApp.initHeader();
+            const sel = document.getElementById('ticketProductSelect');
+            sel.innerHTML = KitchenApp.getProducts().map(p => `<option value="${KitchenApp.escapeHtml(p.name)}">${KitchenApp.escapeHtml(p.name)}</option>`).join('');
+            renderTickets();
+        });
+    </script>
+</body>
+</html>

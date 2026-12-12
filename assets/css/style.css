@@ -1,0 +1,15 @@
+/* KIT/CHEN Static Stylesheet */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+body.auth-body {
+    background-color: #FAFAFA;
+}
+
+body.admin-body {
+    background-color: #F3F4F6;
+    color: #111827;
+}
